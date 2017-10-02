@@ -39,3 +39,14 @@ You will need to update the [version number](https://github.com/skillz/puppet-sk
 
 
 The puppetmaster for each environment will have the updated configuration within 5 minutes. ejabberd instances will automatically install the new package and restart their ejabberd service.
+
+
+#### When deploying to Staging or Production
+Before sweeping to staging, draft an email.
+Before deploying to production, draft an email.
+
+For more control over the deploy, ssh into each ejabberd server and have the puppet agent retrieve updates explicitly:
+```
+sudo /opt/puppetlabs/bin/puppet agent -t
+```
+Make sure the directory of the latest ejabberd version belongs to ejabberd with `ls -l /opt`. This can be corrected with `sudo chown ejabberd:ejabberd /opt/ejabberd-$VERSION`. where $VERSION is the latest ejabberd version.
