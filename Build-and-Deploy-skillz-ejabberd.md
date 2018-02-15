@@ -10,7 +10,7 @@ Source: [ejabberd.sh](https://github.com/skillz/deploy/blob/master/conf/apt-repo
 #### Update the version number in puppet-skillz
 You will need to update the [version number](https://github.com/skillz/puppet-skillz/blob/81c65f36dc95918e5e0fd0da6c445ee0943af507/hieradata/role/ejabberd.json#L5) in the [puppet-skillz repository](https://github.com/skillz/puppet-skillz) ejabberd hieradata role configuration for the branch corresponding to the environment you are deploying to.
 
-The puppetmaster will have the updated configuration within 5 minutes. ejabberd instances will automatically install the new package and restart their ejabberd service.
+The puppetmaster will have the updated configuration within 5 minutes, and it can be kicked manually. ejabberd instances will automatically install the new package and restart their ejabberd service within 30 minutes.
 
 #### When deploying to Staging or Production
 Before sweeping to staging, draft an email.
