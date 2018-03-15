@@ -1,5 +1,5 @@
 # To run
-* `tsung -f tsung.xml start` on your local machine.
+* http://buildz.skillz.com/job/TS/job/Gatling/job/TsungStagingtests/
 * This is going to hit staging by default.
 
 # Information
