@@ -35,7 +35,7 @@ The following steps apply for each environment:
   * Content: `Included in today’s deploy: ...`
 * Announce in channel that you're starting the deploy proccess on deploying.
 * Check the [sql folder](https://github.com/skillz/ejabberd/tree/master/sql) to see any migrations that have not been run!
-* See the [[Deploy A New Version]] section for deployment steps
+* See the [Deploy A New Version](#Deploy-A-New-Version) section for deployment steps
 * Open two (or more) ssh windows to each ejabberd box.
 * Tail the logs
   * `sudo su - ejabberd`
@@ -68,10 +68,10 @@ The following steps apply for each environment:
   * Content: `We're deploying the following changes to staging: ...`
   * Include the changes determined from the git command.
 * Check the [sql folder](https://github.com/skillz/ejabberd/tree/master/sql) to see any migrations that have not been run!
-* See the [[Deploy A New Version]] section for deployment steps
+* See the [Deploy A New Version](#Deploy-A-New-Version) section for deployment steps
 * Post in the #staging channel to announce that a new build is going out.
 * Work with the team leads to assign staging testing tasks (this can be coordinated in #staging) 
-* Read the above [[Production Deploy Process]] for issues/monitoring.
+* Read the above [Production Deploy Process](#Production-Deploy-Process) for issues/monitoring.
 
 ### Manually Invoking Puppet
 For more control over the deploy, ssh into each ejabberd server and have the puppet agent retrieve updates explicitly:
