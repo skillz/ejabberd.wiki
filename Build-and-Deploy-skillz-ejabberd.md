@@ -27,6 +27,9 @@ The following steps apply for each environment:
   4) Check for re-clustering success
   5) Repeat for the other servers.
   6) Puppet _should_ be doing this, but it does not always go smoothly. 
+
+**OTHERWISE:**
+
 * Check for thumbs up from QA on the previous week's staging email.
 * Get management approval
   * In the [production channel](https://skillz.slack.com/messages/C03N1A87R) @ mention `@prod-approve` for approval
