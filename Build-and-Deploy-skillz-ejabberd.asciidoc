@@ -7,13 +7,13 @@ Source: [ejabberd.sh](https://github.com/skillz/deploy/blob/master/conf/apt-repo
 
 ## Deploy A New Version
 
-The following steps apply for each environment.  
-* Select a build number from the builds list found in the jenkins job
-* Go to the [puppet-skillz](https://github.com/skillz/puppet-skillz) repo
-* Checkout the environment specific branch (eg. `qa`, `staging` or `production`)
+The following steps apply for each environment: 
+* Select a build number from the builds list found in the jenkins job.
+* Go to the [puppet-skillz](https://github.com/skillz/puppet-skillz) repo.
+* Checkout the environment specific branch (eg. `qa`, `staging` or `production`).
 * Update the build number in the `hieradata/role/ejabberd.json` file, line 5.
   * See [here](https://github.com/skillz/puppet-skillz/blob/qa/hieradata/role/ejabberd.json) for the `qa` example.
-* The puppetmaster will have the updated configuration within 5 minutes
+* The puppetmaster will have the updated configuration within 5 minutes.
   * It can be kicked manually with `puppet agent -t` from the root user.
 * Ejabberd instances will automatically install the new package and restart their ejabberd service within 30 minutes if not manually kicked.
 * **If you're unsure if a new version was successfully deployed:**
