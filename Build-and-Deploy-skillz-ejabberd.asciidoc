@@ -6,8 +6,8 @@ The job above runs automatically on merges to this repository, but will have to 
 Source: [ejabberd.sh](https://github.com/skillz/deploy/blob/master/conf/apt-repositories/build/ejabberd.sh)
 
 ## Deploy A New Version
+The following steps apply for each environment:
 
-The following steps apply for each environment: 
 * Select a build number from the builds list found in the jenkins job.
 * Go to the [puppet-skillz](https://github.com/skillz/puppet-skillz) repo.
 * Checkout the environment specific branch (eg. `qa`, `staging` or `production`).
