@@ -1,5 +1,5 @@
 # Ejabberd DB config
-* Go to https://github.com/skillz/puppet-skillz/hieradata/role/ejabberd.json in the corresponding environment (qa, staging, prod) to get the host, user, and password
+* Go to https://github.com/skillz/puppet-skillz/blob/qa/hieradata/role/ejabberd.json in the corresponding environment (qa, staging, prod) to get the host, user, and password
 
 # Queries to Run
 * To get the timestamp, user_id, game_id for chat messages for all chat messages (private messages don't have game ids)
