@@ -28,6 +28,8 @@ The following steps apply for each environment:
   5) Repeat for the other servers.
   6) Puppet _should_ be doing this, but it does not always go smoothly. 
 
+Additionally, it may happen that chat bar may disappear for less than a minute (usually seconds). It appears that it takes CAS time to connect to ejabberd. 
+ 
 **OTHERWISE:**
 
 * Check for thumbs up from QA on the previous week's staging email.
