@@ -14,8 +14,9 @@ The following steps apply for each environment:
 * Update the build number in the `hieradata/role/ejabberd.json` file, line 5.
   * See [here](https://github.com/skillz/puppet-skillz/blob/qa/hieradata/role/ejabberd.json) for the `qa` example.
 * The puppetmaster will have the updated configuration within 5 minutes.
-  * It can be kicked manually with `puppet agent -t` from the root user.
-* Ejabberd instances will automatically install the new package and restart their ejabberd service within 30 minutes if not manually kicked.
+  * Someone with access to the highlands-puppetmaster-ca instance can also make this happen faster by running `sudo /opt/puppetlabs/puppet/bin/r10k deploy environment -p`
+* Ejabberd instances could automatically install the new package and restart their ejabberd service within 30 minutes if not manually kicked.
+* **In practice, this often does not work.**
 * **If you're unsure if a new version was successfully deployed:**
   * `ls -lrt /opt` should show the `ejabberd` directory correctly symlinked to the build you're trying to deploy.
 
@@ -86,3 +87,46 @@ sudo /opt/puppetlabs/bin/puppet agent -t
 sudo service puppet start # to make sure future updates are applied automatically
 ```
 Make sure the directory of the latest ejabberd version belongs to ejabberd with `ls -l /opt`. This can be corrected with `sudo chown ejabberd:ejabberd /opt/ejabberd-$VERSION`. where $VERSION is the latest ejabberd version.
+
+### Other Obvserved Puppet Deploy Issues
+#### SSL Failures pulling configuration from puppet master
+Have a devops person log in to the highlands-puppetmaster-ca instance and run
+```
+puppet cert list -a | grep skye-ejabberd | awk '{gsub(/"/, "", $2); print $2}' | xargs /opt/puppetlabs/bin/puppet cert clean
+```
+Remove the local puppet SSL configuration on each ejabberd instance
+```
+sudo rm -rf /etc/puppetlabs/puppet/ssl
+```
+If this SSL failure was the same we have observed in the past, you should now be able to run the puppet agent again.
+```
+sudo /opt/puppetlabs/puppet/bin/puppet agent -t
+```
+
+#### Failure to cluster properly ( consul registration problem )
+- Check that ejabberd is running successfully in at least one instance
+- Join that cluster with ejabberdctl join_cluster
+```
+sudo su - ejabberd
+sbin/ejabberdctl join_cluster ejabberd@islay-ejabberd-i-01fe2180a624e0970.islay
+```
+The join_cluster command above is using `islay-ejabberd-i-01fe2180a624e0970.islay` as an example. You would replace this with the hostname of another ejabberd instance successfully running in your environment.
+
+#### Failure to run the full puppet apply, ejabberd does not register cas
+- Find credentials for skillz-cas in puppet-skillz ( https://github.com/skillz/puppet-skillz/blob/0cd5da4b19e418fed42099ae1f0a12af0b8c5478/hieradata/role/ejabberd.json#L29 )
+- Register the skillz-cas user, please note that you will need to specify the correct password for the current environment, as well as the correct conference hostname.
+```
+sudo su - ejabberd
+sbin/ejabberdctl register skillz-cas chat.qa.skillz.com password
+```
+
+#### Failure to stop the previous ejabberd version
+- Stop the ejabberd service, run the puppet apply again
+```
+sudo service ejabberd stop
+sudo /opt/puppetlabs/puppet/bin/puppet agent -t
+```
+
+#### CAS fails to reconnect
+- Go to CAS and restart it
+https://github.com/skillz/skillz-micro/wiki/Starting-Services
