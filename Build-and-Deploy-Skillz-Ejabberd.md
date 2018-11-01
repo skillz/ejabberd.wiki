@@ -17,6 +17,7 @@ The following steps apply for each environment:
   * Someone with access to the highlands-puppetmaster-ca instance can also make this happen faster by running `sudo /opt/puppetlabs/puppet/bin/r10k deploy environment -p`
 * Ejabberd instances could automatically install the new package and restart their ejabberd service within 30 minutes if not manually kicked.
 * **In practice, this often does not work.**
+    * See [here](https://github.com/skillz/ejabberd/wiki/Build-and-Deploy-Skillz-Ejabberd#failure-to-stop-the-previous-ejabberd-version) on how to do so.
 * **If you're unsure if a new version was successfully deployed:**
   * `ls -lrt /opt` should show the `ejabberd` directory correctly symlinked to the build you're trying to deploy.
 
