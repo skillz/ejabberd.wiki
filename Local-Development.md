@@ -1,0 +1,1 @@
+See here https://github.com/skillz/chat-administration-service/wiki/Local-Ejabberd-Development
