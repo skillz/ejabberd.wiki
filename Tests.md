@@ -39,5 +39,6 @@ To run the individual test:
   * Putting them together you should run:
     * `CT_BACKENDS=mysql,mnesia rebar ct suites=ejabberd groups=muc_single cases=muc_service_disco_items`
 
+* Some tests may fail because of 'timeout'.  To shorten iteration locally, change the timeout value in `test/ejabberd_SUITE.erl` line 47
 # Unit
 Coming soon to theaters near you.
