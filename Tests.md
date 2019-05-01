@@ -42,3 +42,9 @@ To run the individual test:
 * Some tests may fail because of 'timeout'.  To shorten iteration locally, change the timeout value in `test/ejabberd_SUITE.erl` line 47
 # Unit
 Coming soon to theaters near you.
+
+# Debugging ct Tests
+* It often isn't helpful to run the debugger on these integration tests.
+* Instead, printing is the current recommended approach, unfortunately.
+* It is easiest to use `ct:pal("<message>")`, then go to the failing test under the tests page from above.
+* You should see your message printed between the messages sent!
