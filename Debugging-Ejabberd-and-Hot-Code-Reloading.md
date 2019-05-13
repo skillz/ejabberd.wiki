@@ -26,7 +26,7 @@ Tracing sometimes his helpful to see how things work on a running system.  Don't
 * Start the `dbg` module
   * `:dbg.start`
 * Tell `dbg` to print to the console.
-  * `:dbg:.tracer(:process, {fun(msg, _) -> io:format("~p\n", [msg]) end, []})`
+  * `:dbg.tracer(:process, {fn (msg, _) -> :io.format("~p\n", [msg]) end, []})`
 * Add a function to trace, of any airty
   * `:dbg.tpl(:mod_roster, :process_subscription, '_', [])`
 * Get traces from all processes:
