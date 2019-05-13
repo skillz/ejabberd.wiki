@@ -9,8 +9,8 @@ The ejabberd debugger is useful, but sometimes confusing to access and use.  In 
 - Open a debug console into the server
     - For erlang: `./sbin/ejabberdctl debug`
     - For elixir: `./sbin/ejabberdctl iexdebug`
-- Next, we need to open up the [Monitor](http://erlang.org/doc/apps/debugger/debugger_chapter.html#monitor)
-    - `im().`
+- Next, we need to open up the debugger
+    - `debugger:start().`
 -  Now, to actually debug the code I load the module that is the 'entry point' and the module that I want to debug.  The debugger does not hit the code section without first hitting the entry point I've discovered.
     - Module -> Interpret -> Go to `<ejabberd git dir>/src`
     - For my example I loaded `mod_admin_extra.erl` and the `ejabberd_muc_room.erl` files.
@@ -20,6 +20,19 @@ The ejabberd debugger is useful, but sometimes confusing to access and use.  In 
 - The first breakpoint should be hit, seen in the main monitor window.  Double clicking the process opens the file.
     - Click continue
 - In the main monitor window the muc_room process should be hit now, double clicking that process should open the debugger on the breakpoint, and the rest should continue as normal!
+
+## Tracing through iex
+Tracing sometimes his helpful to see how things work on a running system.  Don't do this in prod, but qa is fine.
+* Start the `dbg` module
+  * `:dbg.start`
+* Tell `dbg` to print to the console.
+  * `:dbg:.tracer(:process, {fun(msg, _) -> io:format("~p\n", [msg]) end, []})`
+* Add a function to trace, of any airty
+  * `:dbg.tpl(:mod_roster, :process_subscription, '_', [])`
+* Get traces from all processes:
+  * `:dbg.p :all, :c`
+* Once you're done, be sure to stop the `dbg` module
+  * `:dbg.stop_clear`
 
 ## Hot Code Reloading
 
