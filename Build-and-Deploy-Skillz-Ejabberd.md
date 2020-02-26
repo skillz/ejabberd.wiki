@@ -8,7 +8,7 @@ Source: [ejabberd.sh](https://github.com/skillz/deploy/blob/master/conf/apt-repo
 ## Deploy A New Version
 The following steps apply for each environment:
 
-* Select a build number from the builds list found in the jenkins job.
+* Select a build number from the builds list found in the [jenkins job](http://jenkins-ci-01.skillz.com/job/Apt_Repository/job/Package_ejabberd/).
 * Go to the [puppet-skillz](https://github.com/skillz/puppet-skillz) repo.
 * Checkout the environment specific branch (eg. `qa`, `staging` or `production`).
 * Update the build number in the `hieradata/role/ejabberd.json` file, line 5.
